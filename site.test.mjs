@@ -32,8 +32,9 @@ function publicPages() {
   ].map((rel) => read(rel)).join("\n");
 }
 
-test("landing page states live dual prices, contact, and legal links", () => {
+test("landing page states paused sales, dual prices, contact, and legal links", () => {
   const html = read("index.html");
+  assert.match(html, /新規の利用契約は受け付けていません/);
   assert.match(html, /通常価格 月額500円（税込）/);
   assert.match(html, /ローンチ価格 月額100円（税込）・先着20名/);
   assert.match(html, /ローンチ価格での契約を継続している間は、月額100円（税込）/);
@@ -41,8 +42,9 @@ test("landing page states live dual prices, contact, and legal links", () => {
   assert.match(html, /6,000円（税込）/);
   assert.match(html, /1,200円（税込）/);
   assert.match(html, /年払いではありません/);
-  assert.match(html, /同じ利用契約で利用できます/);
+  assert.match(html, /同じ利用契約です/);
   assert.match(html, /https:\/\/mook-hary\.github\.io\/conte-rush\/download\//);
+  assert.doesNotMatch(html, /conte-rush-free_|github\.com\/mook-hary\/conte-rush-free/);
   assert.match(html, /mailto:mook\.hary@gmail\.com/);
   assert.match(html, /legal\/terms\.html/);
   assert.match(html, /legal\/privacy\.html/);
@@ -62,6 +64,7 @@ test("landing page states live dual prices, contact, and legal links", () => {
 
 test("public site pricing is not the old 100-yen-only offer", () => {
   const pages = publicPages();
+  assert.match(pages, /新規の利用契約は受け付けていません/);
   assert.match(pages, /月額\s*500\s*円（税込）|月額500円（税込）/);
   assert.match(pages, /月額\s*100\s*円（税込）|月額100円（税込）/);
   assert.match(pages, /先着\s*20\s*名|先着20名/);
